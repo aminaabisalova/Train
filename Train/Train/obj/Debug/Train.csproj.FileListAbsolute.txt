@@ -1,0 +1,11 @@
+D:\Train\Train\bin\Debug\Train.exe.config
+D:\Train\Train\bin\Debug\Train.exe
+D:\Train\Train\bin\Debug\Train.pdb
+D:\Train\Train\obj\Debug\Train.csproj.AssemblyReference.cache
+D:\Train\Train\obj\Debug\Train.Properties.Resources.resources
+D:\Train\Train\obj\Debug\Train.Train.resources
+D:\Train\Train\obj\Debug\Train.csproj.GenerateResource.cache
+D:\Train\Train\obj\Debug\Train.csproj.CoreCompileInputs.cache
+D:\Train\Train\obj\Debug\Train.exe
+D:\Train\Train\obj\Debug\Train.pdb
+D:\Train\Train\obj\Debug\Train.exe.config
