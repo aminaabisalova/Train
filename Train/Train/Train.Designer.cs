@@ -35,17 +35,17 @@
             this.buttonAdd = new System.Windows.Forms.Button();
             this.buttonUpgrade = new System.Windows.Forms.Button();
             this.buttonRemove = new System.Windows.Forms.Button();
-            this.comboBoxFilter = new System.Windows.Forms.ComboBox();
-            this.buttonFilter = new System.Windows.Forms.Button();
             this.dataGridViewCarriages = new System.Windows.Forms.DataGridView();
             this.Type = new System.Windows.Forms.Label();
             this.Class = new System.Windows.Forms.Label();
-            this.Filter = new System.Windows.Forms.Label();
             this.Seats = new System.Windows.Forms.Label();
             this.Number = new System.Windows.Forms.Label();
+            this.numericUpDownTrainNumber = new System.Windows.Forms.NumericUpDown();
+            this.label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownSeats)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownNumber)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewCarriages)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownTrainNumber)).BeginInit();
             this.SuspendLayout();
             // 
             // comboBoxType
@@ -65,7 +65,7 @@
             // 
             // numericUpDownNumber
             // 
-            this.numericUpDownNumber.Location = new System.Drawing.Point(298, 120);
+            this.numericUpDownNumber.Location = new System.Drawing.Point(552, 120);
             this.numericUpDownNumber.Name = "numericUpDownNumber";
             this.numericUpDownNumber.Size = new System.Drawing.Size(120, 20);
             this.numericUpDownNumber.TabIndex = 2;
@@ -73,7 +73,7 @@
             // comboBoxClass
             // 
             this.comboBoxClass.FormattingEnabled = true;
-            this.comboBoxClass.Location = new System.Drawing.Point(297, 43);
+            this.comboBoxClass.Location = new System.Drawing.Point(552, 43);
             this.comboBoxClass.Name = "comboBoxClass";
             this.comboBoxClass.Size = new System.Drawing.Size(121, 21);
             this.comboBoxClass.TabIndex = 3;
@@ -90,7 +90,7 @@
             // 
             // buttonUpgrade
             // 
-            this.buttonUpgrade.Location = new System.Drawing.Point(327, 220);
+            this.buttonUpgrade.Location = new System.Drawing.Point(300, 222);
             this.buttonUpgrade.Name = "buttonUpgrade";
             this.buttonUpgrade.Size = new System.Drawing.Size(78, 25);
             this.buttonUpgrade.TabIndex = 5;
@@ -100,7 +100,7 @@
             // 
             // buttonRemove
             // 
-            this.buttonRemove.Location = new System.Drawing.Point(598, 222);
+            this.buttonRemove.Location = new System.Drawing.Point(575, 224);
             this.buttonRemove.Name = "buttonRemove";
             this.buttonRemove.Size = new System.Drawing.Size(75, 23);
             this.buttonRemove.TabIndex = 6;
@@ -108,28 +108,10 @@
             this.buttonRemove.UseVisualStyleBackColor = true;
             this.buttonRemove.Click += new System.EventHandler(this.buttonRemove_Click);
             // 
-            // comboBoxFilter
-            // 
-            this.comboBoxFilter.FormattingEnabled = true;
-            this.comboBoxFilter.Location = new System.Drawing.Point(575, 43);
-            this.comboBoxFilter.Name = "comboBoxFilter";
-            this.comboBoxFilter.Size = new System.Drawing.Size(121, 21);
-            this.comboBoxFilter.TabIndex = 7;
-            // 
-            // buttonFilter
-            // 
-            this.buttonFilter.Location = new System.Drawing.Point(598, 120);
-            this.buttonFilter.Name = "buttonFilter";
-            this.buttonFilter.Size = new System.Drawing.Size(75, 23);
-            this.buttonFilter.TabIndex = 8;
-            this.buttonFilter.Text = "Filter";
-            this.buttonFilter.UseVisualStyleBackColor = true;
-            this.buttonFilter.Click += new System.EventHandler(this.buttonFilter_Click);
-            // 
             // dataGridViewCarriages
             // 
             this.dataGridViewCarriages.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridViewCarriages.Location = new System.Drawing.Point(242, 269);
+            this.dataGridViewCarriages.Location = new System.Drawing.Point(228, 27);
             this.dataGridViewCarriages.Name = "dataGridViewCarriages";
             this.dataGridViewCarriages.Size = new System.Drawing.Size(240, 150);
             this.dataGridViewCarriages.TabIndex = 9;
@@ -146,20 +128,11 @@
             // Class
             // 
             this.Class.AutoSize = true;
-            this.Class.Location = new System.Drawing.Point(352, 28);
+            this.Class.Location = new System.Drawing.Point(595, 27);
             this.Class.Name = "Class";
             this.Class.Size = new System.Drawing.Size(41, 13);
             this.Class.TabIndex = 11;
             this.Class.Text = "Класс:";
-            // 
-            // Filter
-            // 
-            this.Filter.AutoSize = true;
-            this.Filter.Location = new System.Drawing.Point(628, 30);
-            this.Filter.Name = "Filter";
-            this.Filter.Size = new System.Drawing.Size(103, 13);
-            this.Filter.TabIndex = 12;
-            this.Filter.Text = "Фильтр по классу:";
             // 
             // Seats
             // 
@@ -173,25 +146,40 @@
             // Number
             // 
             this.Number.AutoSize = true;
-            this.Number.Location = new System.Drawing.Point(338, 104);
+            this.Number.Location = new System.Drawing.Point(572, 104);
             this.Number.Name = "Number";
-            this.Number.Size = new System.Drawing.Size(44, 13);
+            this.Number.Size = new System.Drawing.Size(82, 13);
             this.Number.TabIndex = 14;
-            this.Number.Text = "Номер:";
+            this.Number.Text = "Номер вагона:";
+            // 
+            // numericUpDownTrainNumber
+            // 
+            this.numericUpDownTrainNumber.Location = new System.Drawing.Point(553, 166);
+            this.numericUpDownTrainNumber.Name = "numericUpDownTrainNumber";
+            this.numericUpDownTrainNumber.Size = new System.Drawing.Size(120, 20);
+            this.numericUpDownTrainNumber.TabIndex = 15;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(572, 150);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(80, 13);
+            this.label1.TabIndex = 16;
+            this.label1.Text = "Номер поезда";
             // 
             // Train
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.numericUpDownTrainNumber);
             this.Controls.Add(this.Number);
             this.Controls.Add(this.Seats);
-            this.Controls.Add(this.Filter);
             this.Controls.Add(this.Class);
             this.Controls.Add(this.Type);
             this.Controls.Add(this.dataGridViewCarriages);
-            this.Controls.Add(this.buttonFilter);
-            this.Controls.Add(this.comboBoxFilter);
             this.Controls.Add(this.buttonRemove);
             this.Controls.Add(this.buttonUpgrade);
             this.Controls.Add(this.buttonAdd);
@@ -205,6 +193,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownSeats)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownNumber)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewCarriages)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDownTrainNumber)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -219,14 +208,13 @@
         private System.Windows.Forms.Button buttonAdd;
         private System.Windows.Forms.Button buttonUpgrade;
         private System.Windows.Forms.Button buttonRemove;
-        private System.Windows.Forms.ComboBox comboBoxFilter;
-        private System.Windows.Forms.Button buttonFilter;
         private System.Windows.Forms.DataGridView dataGridViewCarriages;
         private System.Windows.Forms.Label Type;
         private System.Windows.Forms.Label Class;
-        private System.Windows.Forms.Label Filter;
         private System.Windows.Forms.Label Seats;
         private System.Windows.Forms.Label Number;
+        private System.Windows.Forms.NumericUpDown numericUpDownTrainNumber;
+        private System.Windows.Forms.Label label1;
     }
 }
 

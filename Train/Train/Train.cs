@@ -13,7 +13,8 @@ namespace Train
 {
     public partial class Train : Form
     {
-        private readonly List<Carriage> wagons = new List<Carriage>();
+        TrainModel train;
+        string filePath = "train.txt";
 
         public Train()
         {
@@ -29,6 +30,34 @@ namespace Train
                 comboBoxClass.Items.Add(c);
             }
             comboBoxClass.SelectedIndex = 0;
+
+            train = FileHelper.LoadTrain(filePath);
+            if (train.TrainNumber == 0)
+            {
+                train = new TrainModel((int)numericUpDownTrainNumber.Value);
+            }
+            else
+            {
+                numericUpDownTrainNumber.Value = train.TrainNumber;
+            }
+
+            ShowCarriages();
+        }
+
+        void ShowCarriages()
+        {
+            dataGridViewCarriages.Rows.Clear();
+            dataGridViewCarriages.Columns.Clear();
+
+            dataGridViewCarriages.Columns.Add("type", "Тип");
+            dataGridViewCarriages.Columns.Add("seats", "Мест");
+            dataGridViewCarriages.Columns.Add("number", "Номер");
+            dataGridViewCarriages.Columns.Add("class", "Класс");
+
+            foreach (var w in train.Carriages)
+            {
+                dataGridViewCarriages.Rows.Add(w.CarriageType, w.SeatCount, w.CarriageNumber, w.ServiceClass);
+            }
         }
 
         private void Train_Load(object sender, EventArgs e)
@@ -36,80 +65,46 @@ namespace Train
 
         }
 
-        private void FillClasses()
-        {
-            var classes = Enum.GetValues(typeof(ServiceClass)).Cast<ServiceClass>().ToList();
-
-            comboBoxClass.DataSource = classes;
-            comboBoxFilter.DataSource = new List<object> { "Все" }.Concat(classes.Cast<object>()).ToList();
-        }
-
-        private void RefreshGrid(IEnumerable<Carriage> source)
-        {
-            dataGridViewCarriages.DataSource = null;
-            dataGridViewCarriages.DataSource = source
-                .Select(c => new
-                {
-                    Тип = c.CarriageType,
-                    Мест = c.SeatCount,
-                    Номер = c.CarriageNumber,
-                    Класс = c.ServiceClass
-                })
-                .ToList();
-        }
 
         private void buttonAdd_Click(object sender, EventArgs e)
         {
-            var carriage = new Carriage(
+            train.TrainNumber = (int)numericUpDownNumber.Value;
+
+            Carriage w = new Carriage(
                 comboBoxType.SelectedItem.ToString(),
                 (int)numericUpDownSeats.Value,
                 (int)numericUpDownNumber.Value,
                 (ServiceClass)comboBoxClass.SelectedItem
             );
 
-            wagons.Add(carriage);
-            RefreshGrid(wagons);
+            train.AddCarriage(w);
+            ShowCarriages();
+            FileHelper.SaveTrain(train, filePath);
         }
 
         private void buttonUpgrade_Click(object sender, EventArgs e)
         {
             if (dataGridViewCarriages.CurrentRow == null) return;
 
-            int index = dataGridViewCarriages.CurrentRow.Index;
-            if (index < 0 || index >= wagons.Count) return;
+            int i = dataGridViewCarriages.CurrentRow.Index;
+            if (i < 0 || i >= train.Carriages.Count) return;
 
-            wagons[index].Upgrade();
-            RefreshGrid(wagons);
+            train.Carriages[i].Upgrade();
+            ShowCarriages();
+            FileHelper.SaveTrain(train, filePath);
         }
 
         private void buttonRemove_Click(object sender, EventArgs e)
         {
             if (dataGridViewCarriages.CurrentRow == null) return;
 
-            int index = dataGridViewCarriages.CurrentRow.Index;
-            if (index < 0 || index >= wagons.Count) return;
+            int i = dataGridViewCarriages.CurrentRow.Index;
+            if (i < 0 || i >= train.Carriages.Count) return;
 
-            wagons.RemoveAt(index);
-            RefreshGrid(wagons);
+            train.Carriages.RemoveAt(i);
+            ShowCarriages();
+            FileHelper.SaveTrain(train, filePath);
         }
 
-        private void buttonFilter_Click(object sender, EventArgs e)
-        {
-            var selected = comboBoxFilter.SelectedItem;
-
-            if (selected == null || selected.ToString() == "Все")
-            {
-                RefreshGrid(wagons);
-                return;
-            }
-
-            var filterClass = (ServiceClass)selected;
-            var filtered = wagons
-                .Where(c => c.ServiceClass == filterClass)
-                .OrderBy(c => c.CarriageNumber)
-                .ToList();
-
-            RefreshGrid(filtered);
-        }
     }
 }
